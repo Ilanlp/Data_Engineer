@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: 'Orders in JSON format'
+    meta:
+      external_location: "data/dev/bronze/{name}"
+    tables:
+      - name: orders
+  - name: silver
+    description: 'Products and transformations in parquet format'
+    meta:
+      external_location: "data/dev/silver/{name}"
+    tables:
+      - name: product
+      - name: transaction

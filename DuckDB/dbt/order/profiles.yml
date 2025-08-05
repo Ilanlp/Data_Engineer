@@ -1,0 +1,41 @@
+demo_dbt:
+  outputs:
+    dev:
+      account: veb24721.us-west-2
+      database: JOB_MARKET
+      password: Cll3k#lj1o^5Wq
+      role: ACCOUNTADMIN
+      schema: PUBLIC
+      threads: 1
+      type: snowflake
+      user: ILANLP
+      warehouse: QUERY
+  target: dev
+projet_dbt:
+  outputs:
+    dev:
+      account: CVVVBQV-TOB07610
+      client_session_keep_alive: false
+      database: JOB_MARKET
+      password: Cll3k#lj1o^5Wq
+      role: ACCOUNTADMIN
+      schema: PUBLIC
+      threads: 1
+      type: snowflake
+      user: ILANLP
+      warehouse: COMPUTE_WH
+  target: dev
+
+order:
+  outputs:
+    dev:
+      type: duckdb
+      path: data/dev/db
+      threads: 1
+
+    prod:
+      type: duckdb
+      threads: 4
+      read_only: true
+
+  target: dev
